@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine 2025 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #keyTracker {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: white;
+      padding: 10px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      font-weight: bold;
+      color: #b0003a;
+      z-index: 3000;
+      border: 2px solid #ff2e6e;
+    }
+
+    .card {
+      width: min(800px, 92vw);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    h1 { margin: 0 0 12px; color:#b0003a; font-size: 40px; }
+    p { margin: 0 0 20px; font-size: 18px; line-height: 1.6; color: #5a0b25; }
+
+    .message { text-align: left; white-space: pre-line; }
+    .signature { margin-top: 20px; font-weight: bold; color: #b0003a; text-align: right; }
+
+    .btnRow { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+
+    .option {
+      display: block;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      background: #ffe3ea;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .option:hover { background: #ffb6c8; }
+
+    .primary, .btn {
+      background: #ff2e6e;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .secondary {
+      background: white;
+      color: #b0003a;
+      border: 1px solid rgba(176, 0, 58, 0.35);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Game Canvas Styles */
+    .game-container {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      background: #fff0f3;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2px solid #ffb6c8;
+      touch-action: none;
+    }
+    .basket {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      width: 90px;
+      height: 45px;
+      background: #ff2e6e;
+      border-radius: 20px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      z-index: 10;
+    }
+    .falling-obj { position: absolute; font-size: 30px; }
+
+    /* Falling Animation */
+    .falling-emoji {
+      position: fixed;
+      top: -50px;
+      z-index: 2500;
+      font-size: 24px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    /* Original Fart Joke Styles */
+    .row { display: flex; gap: 20px; justify-content: center; margin: 25px 0; }
+    .person {
+      width: 45%;
+      padding: 25px;
+      border-radius: 18px;
+      background: #ffe3ea;
+      border: 2px solid rgba(176, 0, 58, 0.15);
+      font-size: 24px;
+      font-weight: bold;
+      color: #b0003a;
+      transition: all 0.3s;
+    }
+    .treasury-box { width: 100px !important; padding: 15px !important; font-size: 14px !important; cursor: pointer; }
+
+    #loading { display: none; margin-top: 20px; font-weight: bold; color: #b0003a; }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 6px solid rgba(176, 0, 58, 0.2);
+      border-top-color: #ff2e6e;
+      margin: 0 auto 10px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #result { display: none; margin-top: 22px; font-size: 24px; font-weight: bold; color: #b0003a; }
+    .highlight { box-shadow: 0 0 0 6px rgba(255, 46, 110, 0.25); background: #ffcbd8 !important; }
+
+    /* Overlays */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fffafa;
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      text-align: center;
+      animation: slideUp 0.5s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes popGrow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .scroll-box { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .heartfelt-text { text-align: left; font-size: 19px; line-height: 1.8; color: #5a0b25; font-style: italic; white-space: pre-line; }
+
+    /* Maze Styles */
+    #mazeBoard {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 2px;
+      width: 300px;
+      margin: 0 auto;
+      background: #ffb6c8;
+      border: 4px solid #ff2e6e;
+    }
+    .cell { width: 30px; height: 30px; background: white; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .wall { background: #ff2e6e; }
+    .controls { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 50px); justify-content: center; gap: 5px; }
+
+    /* LOVE MAP STYLES */
+    .map-container {
+        width: 100%;
+        height: 200px;
+        background: #fff0f3;
+        border-radius: 15px;
+        position: relative;
+        margin: 20px 0;
+        border: 2px dashed #ffb6c8;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+        box-sizing: border-box;
+    }
+    .map-line {
+        position: absolute;
+        top: 50%;
+        left: 70px;
+        right: 70px;
+        height: 4px;
+        background: #eee;
+        z-index: 1;
+    }
+    .map-progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background: #ff2e6e;
+        width: 0%;
+        transition: width 0.3s;
+    }
+    .location-node {
+        z-index: 2;
+        text-align: center;
+    }
+    .node-icon { font-size: 40px; }
+    .node-label { font-size: 14px; font-weight: bold; color: #b0003a; margin-top: 5px; }
+
+    /* =========================
+       JIGSAW STYLES (MERGED)
+       ========================= */
+    .jigsaw-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+        min-height: 150px;
+        perspective: 1000px;
+    }
+    .word-fragment {
+        padding: 8px 15px;
+        background: #fff;
+        border: 2px solid #ffb6c8;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        color: #b0003a;
+        transition: all 0.3s;
+        user-select: none;
+    }
+    .word-fragment:hover { background: #ffe3ea; transform: translateY(-3px); }
+    .word-fragment.correct {
+        background: #ff2e6e;
+        color: white;
+        border-color: #ff2e6e;
+        transform: scale(0.95);
+        opacity: 0.6;
+        pointer-events: none;
+    }
+    .letter-display {
+        background: #fffafa;
+        border: 1px solid #ffcbd8;
+        padding: 20px;
+        border-radius: 15px;
+        min-height: 100px;
+        font-size: 20px;
+        line-height: 1.6;
+        color: #5a0b25;
+        margin-bottom: 20px;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+
+    /* Visibility Logic */
+    #message, #love, #quiz, #game1, #fartJoke, #mazeGame, #recipeGame, #loveMap, #loveLetter, #proposalGame, #final { display: none; }
+    #message:target, #love:target, #quiz:target, #game1:target, #fartJoke:target, #mazeGame:target, #recipeGame:target, #loveMap:target, #loveLetter:target, #proposalGame:target, #final:target { display: block; }
+    #message:target ~ #intro, #love:target ~ #intro, #quiz:target ~ #intro, #game1:target ~ #intro, #fartJoke:target ~ #intro, #mazeGame:target ~ #intro, #recipeGame:target ~ #intro, #loveMap:target ~ #intro, #loveLetter:target ~ #intro, #proposalGame:target ~ #intro, #final:target ~ #intro { display: none; }
+    #love:target ~ #message, #quiz:target ~ #message, #game1:target ~ #message, #fartJoke:target ~ #message, #mazeGame:target ~ #message, #recipeGame:target ~ #message, #loveMap:target ~ #message, #loveLetter:target ~ #message, #proposalGame:target ~ #message, #final:target ~ #message { display: none; }
+    #quiz:target ~ #love, #game1:target ~ #love, #fartJoke:target ~ #love, #mazeGame:target ~ #love, #recipeGame:target ~ #love, #loveMap:target ~ #love, #loveLetter:target ~ #love, #proposalGame:target ~ #love, #final:target ~ #love { display: none; }
+    #game1:target ~ #quiz, #fartJoke:target ~ #quiz, #mazeGame:target ~ #quiz, #recipeGame:target ~ #quiz, #loveMap:target ~ #quiz, #loveLetter:target ~ #quiz, #proposalGame:target ~ #quiz, #final:target ~ #quiz { display: none; }
+    #fartJoke:target ~ #game1, #mazeGame:target ~ #game1, #recipeGame:target ~ #game1, #loveMap:target ~ #game1, #loveLetter:target ~ #game1, #proposalGame:target ~ #game1, #final:target ~ #game1 { display: none; }
+    #mazeGame:target ~ #fartJoke, #recipeGame:target ~ #fartJoke, #loveMap:target ~ #fartJoke, #loveLetter:target ~ #fartJoke, #proposalGame:target ~ #fartJoke, #final:target ~ #fartJoke { display: none; }
+    #recipeGame:target ~ #mazeGame, #loveMap:target ~ #mazeGame, #loveLetter:target ~ #mazeGame, #proposalGame:target ~ #mazeGame, #final:target ~ #mazeGame { display: none; }
+    #loveMap:target ~ #recipeGame, #loveLetter:target ~ #recipeGame, #proposalGame:target ~ #recipeGame, #final:target ~ #recipeGame { display: none; }
+    #loveLetter:target ~ #loveMap, #proposalGame:target ~ #loveMap, #final:target ~ #loveMap { display: none; }
+    #proposalGame:target ~ #loveLetter, #final:target ~ #loveLetter { display: none; }
+    #final:target ~ #proposalGame { display: none; }
+
+    /* =========================
+       IMMERSIVE BACKGROUND UPGRADE
+       ========================= */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.65), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,0.55), transparent 50%),
+        radial-gradient(circle at 30% 85%, rgba(255,255,255,0.45), transparent 55%),
+        linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      z-index: 0;
+      pointer-events: none;
+      filter: saturate(1.1);
+    }
+
+    body::after{
+      content:"";
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,46,110,0.18), transparent 55%),
+        radial-gradient(circle at 20% 70%, rgba(255,182,200,0.25), transparent 60%),
+        radial-gradient(circle at 80% 30%, rgba(255,182,200,0.22), transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+      animation: dreamyGlow 10s ease-in-out infinite alternate;
+      filter: blur(18px);
+      opacity: 0.9;
+    }
+
+    @keyframes dreamyGlow{
+      0%   { transform: translate3d(-1%, -1%, 0) scale(1); }
+      50%  { transform: translate3d(1.5%, 1%, 0) scale(1.03); }
+      100% { transform: translate3d(-1%, 1.5%, 0) scale(1.01); }
+    }
+
+    #bgHearts{
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-heart{
+      position: absolute;
+      bottom: -60px;
+      font-size: 18px;
+      opacity: 0.18;
+      filter: blur(0.2px);
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp{
+      to{
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0.0;
+      }
+    }
+
+    #keyTracker{ z-index: 3000; }
+    .card{ position: relative; z-index: 2; }
+
+    .card{
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* =========================
+       INTRO OVERLAY (NO MUSIC)
+       ========================= */
+    #valentineIntroOverlay{
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.20), transparent 45%),
+        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.16), transparent 50%),
+        linear-gradient(135deg, rgba(176,0,58,0.72), rgba(255,46,110,0.55), rgba(250,208,196,0.55));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: introFadeIn 650ms ease;
+    }
+
+    @keyframes introFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    #valentineIntroCard{
+      width: min(720px, 92vw);
+      border-radius: 26px;
+      padding: 26px 22px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #valentineIntroCard::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:
+        radial-gradient(circle at 20% 40%, rgba(255,46,110,0.20), transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(255,182,200,0.25), transparent 55%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.28), transparent 60%);
+      filter: blur(18px);
+      opacity: 0.9;
+      animation: introGlow 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes introGlow{
+      0% { transform: translate3d(-1%, -1%, 0) scale(1); }
+      100% { transform: translate3d(1%, 1%, 0) scale(1.05); }
+    }
+
+    #valentineIntroContent{
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #5a0b25;
+    }
+
+    #valentineIntroTitle{
+      margin: 0 0 10px;
+      font-size: 42px;
+      color: #b0003a;
+      letter-spacing: 0.4px;
+    }
+
+    #valentineIntroSub{
+      margin: 0 0 18px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       GRAND FINALE FIREWORKS
+       ========================= */
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      z-index: 5000;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .firework {
+      position: fixed;
+      font-size: 28px;
+      z-index: 5000;
+      pointer-events: none;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(0); opacity: 1; }
+      70% { transform: scale(1.8); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Video Section Styling */
+    #surpriseVideoContainer {
+      display: none;
+      margin-top: 25px;
+      animation: popGrow 0.6s ease;
+    }
+
+    #surpriseVideoContainer video {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+
+<body id="top">
+
+<div id="bgHearts"></div>
+
+<div id="keyTracker">Keys: <span id="keyCount">0</span> 🔑</div>
+
+<!-- =========================
+     INTRO OVERLAY (START / END)
+     ========================= -->
+<div id="valentineIntroOverlay">
+  <div id="valentineIntroCard">
+    <div id="valentineIntroContent">
+      <div style="font-size:56px; margin-bottom: 6px;">💖</div>
+      <h1 id="valentineIntroTitle">HAPPY VALENTINE DAY KANCHU</h1>
+      <p id="valentineIntroSub">a tiny love universe is loading…</p>
+
+      <div class="btnRow" style="margin-top:18px;">
+        <button class="primary" type="button" onclick="startValentineUniverse()">Start ➜</button>
+        <button class="secondary" type="button" onclick="endValentineUniverse()">End</button>
+      </div>
+
+      <div style="margin-top:12px; font-size:14px; opacity:0.85;">
+        (Press Start to begin. End will close this page.)
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="final">
+  <h1>Valentine Week Treasury 🎁</h1>
+  <p>Unlock the boxes in order to reveal your surprises!</p>
+  <div class="btnRow">
+    <div id="box1" class="person treasury-box" onclick="unlock(1)"> <div id="icon1" style="font-size:35px;">🎁</div> Rose Day </div>
+    <div id="box2" class="person treasury-box" onclick="unlock(2)"> <div id="icon2" style="font-size:35px;">🎁</div> Propose Day </div>
+    <div id="box3" class="person treasury-box" onclick="unlock(3)"> <div id="icon3" style="font-size:35px;">🎁</div> Chocolate Day </div>
+    <div id="box4" class="person treasury-box" onclick="unlock(4)"> <div id="icon4" style="font-size:35px;">🎁</div> Teddy Day </div>
+    <div id="box5" class="person treasury-box" onclick="unlock(5)"> <div id="icon5" style="font-size:35px;">🎁</div> Promise Day </div>
+    <div id="box6" class="person treasury-box" onclick="unlock(6)"> <div id="icon6" style="font-size:35px;">🎁</div> Hug Day </div>
+    <div id="box7" class="person treasury-box" onclick="unlock(7)"> <div id="icon7" style="font-size:35px;">🎁</div> Kiss Day </div>
+    <div id="box8" class="person treasury-box" onclick="unlock(8)"> <div id="icon8" style="font-size:35px;">🎁</div> Valentine's Day </div>
+  </div>
+
+  <div id="secretGiftTrigger" style="display:none; margin-top: 30px; border-top: 2px dashed #ff2e6e; padding-top: 20px; animation: slideUp 0.8s ease;">
+    <p style="font-weight: bold; color: #b0003a;">✨ You have unlocked a secret gift! ✨</p>
+    <button class="primary" onclick="openSecretGift()" style="transform: scale(1.1);">Click to Open Secret Gift 🎁</button>
+  </div>
+</div>
+
+<div id="overlay1" class="overlay"><div class="scroll-box"><h2>Rose Day 🌹</h2><p class="heartfelt-text">All the roses in the world are not enough to show how much I love you. You are the most beautiful flower in my life.</p><button class="secondary" onclick="closeOverlay(1)">Back</button></div></div>
+<div id="overlay2" class="overlay"><div class="scroll-box"><h2>Propose Day 💍</h2><p style="font-size:22px;">Will you be my Valentine forever?</p><div class="btnRow"><button class="primary" onclick="proposeAccepted()">Yes 💖</button><button class="primary" onclick="proposeAccepted()">Absolutely Yes! 😍</button></div><div id="proposeMsg" style="display:none;margin-top:20px;color:#ff2e6e;font-weight:bold;">Box Unlocked! Open the rest! 🗝️</div><button class="secondary" style="margin-top:20px;" onclick="closeOverlay(2)">Back</button></div></div>
+<div id="overlay3" class="overlay"><div class="scroll-box"><h2>Chocolate Day 🍫</h2><p class="heartfelt-text">You are sweeter than any chocolate in this world. Life with you is my favorite treat.</p><button class="secondary" onclick="closeOverlay(3)">Back</button></div></div>
+<div id="overlay4" class="overlay"><div class="scroll-box"><h2>Teddy Day 🧸</h2><p class="heartfelt-text">Sending you a warm cuddly penda hug.</p><button class="secondary" onclick="closeOverlay(4)">Back</button></div></div>
+<div id="overlay5" class="overlay"><div class="scroll-box"><h2>Promise Day 🤝</h2><p class="heartfelt-text">I promise to love you always, more and more every day. I promise to care for you, support you, and always defend you. You will always be my first priority. I am yours forever.</p><button class="secondary" onclick="closeOverlay(5)">Back</button></div></div>
+<div id="overlay6" class="overlay"><div class="scroll-box"><h2>Hug Day 🤗</h2><p class="heartfelt-text">Every time I hug you, I never want to let go. When I hold you, the rest of the world just disappears. I feel your heartbeat against mine, and suddenly, everything feels right. It’s the one place where I feel completely safe, completely happy, and completely at home.</p><button class="secondary" onclick="closeOverlay(6)">Back</button></div></div>
+<div id="overlay7" class="overlay"><div class="scroll-box"><h2>Kiss Day 💋</h2><p class="heartfelt-text">A kiss from you is like a spark that lights up my whole soul. It’s not just about the touch, it’s about the way you make me feel cherished, wanted and deeply loved. Every kiss we share carries a thousand unspoken words. 
+I miss Kissing you baby. I miss it sooooo much</p><button class="secondary" onclick="closeOverlay(7)">Back</button></div></div>
+<div id="overlay8" class="overlay"><div class="scroll-box"><h2>Happy Valentine's Day 💝</h2><p class="heartfelt-text">To my dearest Kanchu,
+
+In quiet days and skies of blue,
+My heart finds every road to you.
+No grand parade, no fleeting fire,
+Just steady love and sweet desire.
+
+Your laughter lights the morning air,
+Your touch removes my every fear.
+Through every storm, through joy or pain,
+With you, my soul will still remain.
+
+No miles can dim your warming glow,
+Wherever you are, my heart will go.
+For in your eyes, my dreams entwine
+My home, my peace, my Valentine.</p><div class="signature">— Peshal 💖</div><button class="secondary" onclick="closeOverlay(8)">Back</button></div></div>
+
+<div id="overlaySecret" class="overlay">
+    <div class="scroll-box" style="animation: popGrow 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <h1 style="font-size: 40px;">🎊 CONGRATULATIONS! 🎊</h1>
+        <div style="font-size: 70px;">💝</div>
+        <p class="heartfelt-text" style="text-align: center; font-size: 20px;">You are in my heart forever.</p>
+        <p class="heartfelt-text">I hope this journey made you smile as much as you make me smile every day. I love you, Kanchu!</p>
+
+        <button class="primary" onclick="playSurpriseVideo()" style="margin-top:15px;">
+          Play My Surprise Video 🎥
+        </button>
+
+        <div id="surpriseVideoContainer">
+          <video controls>
+            <source src="dance.mp4" type="video/mp4">
+
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <button class="secondary" onclick="closeOverlay('Secret')">Close</button>
+    </div>
+</div>
+
+<div class="card" id="loveMap">
+  <h1>Bridging the Distance 📍❤️</h1>
+  <p>Distance is just a test to see how far love can travel.</p>
+  
+  <div class="map-container">
+    <div class="location-node">
+        <div class="node-icon">🙋‍♂️</div>
+        <div class="node-label">Peshal</div>
+    </div>
+    
+    <div class="map-line">
+        <div id="mapProgress" class="map-progress"></div>
+    </div>
+    
+    <div class="location-node">
+        <div class="node-icon">👸</div>
+        <div class="node-label">Kanchu</div>
+    </div>
+  </div>
+
+  <div id="mapStatus" style="font-weight:bold; color:#b0003a;">Distance Remaining...</div>
+  
+  <button class="primary" id="sendLoveBtn" onclick="sendLove()" style="margin-top:20px;">Send Love 💖</button>
+
+  <div id="mapWin" style="display:none; margin-top:20px; animation: popGrow 0.5s ease;">
+    <p style="font-size:18px; color: #5a0b25; font-style: italic;">"Distance means nothing when someone means everything. Connected forever." 🫂💖</p>
+    <p>+1 Key Earned! 🔑</p>
+    <div class="btnRow"><a href="#loveLetter" class="primary" onclick="addKeys(1); initJigsaw();">Next ➜</a></div>
+  </div>
+</div>
+
+<div class="card" id="loveLetter">
+    <h1>A Fragmented Message 📝</h1>
+    <p>My heart is a bit scattered when I think of you... Put the pieces back together to read my note.</p>
+    
+    <div id="displayArea" class="letter-display">...</div>
+    
+    <div id="jigsawBoard" class="jigsaw-container"></div>
+
+    <div id="jigsawWin" style="display:none; margin-top: 20px; animation: popGrow 0.5s ease;">
+        <p style="font-weight:bold; color:#ff2e6e;">Every word I say, I mean with all my soul. ❤️</p>
+        <p>+1 Key Earned! 🔑</p>
+        <div class="btnRow"><a href="#proposalGame" class="primary" onclick="addKeys(1)">Next ➜</a></div>
+    </div>
+</div>
+
+<div class="card" id="mazeGame">
+  <h1>Find Kanchu! 🏃‍♂️💨</h1>
+  <p>Peshal (🙋‍♂️) is lost! Help him find Kanchu (👸) through the maze.</p>
+  <div id="mazeBoard"></div>
+  <div class="controls">
+    <div style="grid-column: 2;"><button class="btn" onclick="movePeshal(0, -1)">⬆️</button></div>
+    <div style="grid-column: 1;"><button class="btn" onclick="movePeshal(-1, 0)">⬅️</button></div>
+    <div style="grid-column: 2;"><button class="btn" onclick="movePeshal(0, 1)">⬇️</button></div>
+    <div style="grid-column: 3;"><button class="btn" onclick="movePeshal(1, 0)">➡️</button></div>
+  </div>
+  <div id="mazeWin" style="display:none; margin-top:20px;">
+    <p style="font-size:22px; color:#ff2e6e; font-weight:bold;">"No matter how lost I am, I will always find my way back to you." 💖</p>
+    <p>+1 Key Earned! 🔑</p>
+    <div class="btnRow"><a href="#recipeGame" class="primary" onclick="addKeys(1)">Next ➜</a></div>
+  </div>
+</div>
+
+<div class="card" id="recipeGame">
+  <h1>The Love Recipe 🧪💖</h1>
+  <p>Click the ingredients to brew our perfect relationship!</p>
+  <div id="cauldron" style="font-size: 80px; margin: 20px 0; transition: transform 0.3s;">🏺</div>
+  <div id="ingredientShelf" class="btnRow">
+    <button class="secondary" onclick="addRecipeItem('Patience', '✨')">Patience ✨</button>
+    <button class="secondary" onclick="addRecipeItem('Late Night Calls', '📞')">Late Night Calls 📞</button>
+    <button class="secondary" onclick="addRecipeItem('Peshal\'s Farts', '💨')">Peshal's Farts 💨</button>
+    <button class="secondary" onclick="addRecipeItem('Infinite Cuddles', '🧸')">Infinite Cuddles 🧸</button>
+    <button class="primary" id="secretHeart" style="display:none;" onclick="addRecipeItem('My Heart', '❤️')">The Secret Ingredient ❤️</button>
+  </div>
+  <div id="recipeStatus" style="margin-top: 15px; font-weight: bold; color: #b0003a; height: 30px;"></div>
+  <div id="recipeWin" style="display:none; margin-top: 20px; animation: popGrow 0.5s ease;">
+    <p style="font-size:18px; color: #5a0b25; font-style: italic;">"A little bit of chaos, a lot of farts, and 100% of my heart. The perfect mix for us." 😌💖</p>
+    <div class="btnRow"><a href="#loveMap" class="primary">Next ➜</a></div>
+  </div>
+</div>
+
+<div class="card" id="proposalGame">
+  <h1>The Ultimate Catch 💍</h1>
+  <p>Catch my love... it's getting faster! 😌</p>
+  <div id="game2Container" class="game-container">
+    <div id="basket2" class="basket">Kanchu 💖</div>
+  </div>
+  <div id="game2Score" style="margin-top:15px; font-weight:bold; color:#b0003a;">Love Caught: 0</div>
+  <div id="proposalResult" style="display:none; margin-top:15px; animation: popGrow 0.5s ease;">
+    <p style="font-size:24px; font-weight:bold; color:#ff2e6e;">Hey... are we engaged now? 💍🤨</p>
+    <p>+1 Key Earned! 🔑</p>
+    <div class="btnRow"><button class="primary" onclick="finalKeyCongrats()">Go to Treasury ➜</button></div>
+  </div>
+  <button class="primary" id="startProposalGameBtn" style="margin-top:15px;" onclick="startProposalGame()">Start Ultimate Catch</button>
+</div>
+
+<div class="card" id="fartJoke">
+  <h1>Who farts more? 💨</h1>
+  <p>Press start… the truth will be revealed 😌</p>
+  <div class="row"><div class="person">Peshal 😌</div><div class="person" id="kanchu">Kanchu 💖</div></div>
+  <button class="btn" id="fartStartBtn" onclick="startFartGame()">Start 🔥</button>
+  <div id="loading"><div class="spinner"></div><div id="loadingText">Calculating… very scientific 💨🤓</div></div>
+  <div id="result">Winner: <b>Kanchu</b> 😭💨<br>I knew it 😌💖<p>+1 Key Earned! 🔑</p></div>
+  <div class="btnRow" id="fartNext" style="display:none;"><a href="#mazeGame" class="primary" onclick="addKeys(1); initMaze();">Next ➜</a></div>
+</div>
+
+<!-- ✅ REPLACED GAME 1 CARD (LOVE METER) -->
+<div class="card" id="game1">
+  <h1>Love Meter 💓</h1>
+  <p>
+    Peshal 🙋‍♂️ is sending love to Kanchu 👸<br>
+    Hold the button to fill the meter 😌💖
+  </p>
+
+  <div id="game1Container" class="game-container" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:18px;">
+    
+    <!-- Loading screen -->
+    <div id="loveMeterLoading" style="display:none; text-align:center;">
+      <div class="spinner" style="margin: 0 auto 10px;"></div>
+      <div id="loveMeterLoadingText" style="font-weight:bold; color:#b0003a;">Initializing love meter… 💖</div>
+    </div>
+
+    <!-- Meter UI -->
+    <div id="loveMeterUI" style="display:none; width:min(520px, 90%);">
+      <div style="display:flex; justify-content:space-between; font-weight:bold; color:#b0003a; margin-bottom:8px;">
+        <span>Peshal</span>
+        <span>Kanchu</span>
+      </div>
+
+      <div style="width:100%; height:26px; background:#ffe3ea; border:2px solid #ffb6c8; border-radius:999px; overflow:hidden;">
+        <div id="loveMeterFill" style="height:100%; width:0%; background:#ff2e6e; transition: width 0.08s linear;"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:8px; color:#5a0b25; font-weight:bold;">
+        <span id="loveMeterPercent">0%</span>
+        <span>Target: 100%</span>
+      </div>
+
+      <button class="primary" id="loveHoldBtn" style="margin-top:14px; width:100%; touch-action:none;">
+        Hold to Love 💖
+      </button>
+
+      <div id="loveMeterHint" style="margin-top:10px; color:#b0003a; font-weight:bold; text-align:center; min-height:22px;">
+        Tip: Hold to fill, release to relax 😌
+      </div>
+
+      <!-- Infinity pop message -->
+      <div id="loveInfinityPop" style="display:none; margin-top:14px; padding:14px 12px; border-radius:14px; background:#fff; border:2px dashed #ff2e6e; color:#b0003a; font-weight:bold; animation: popGrow 0.5s ease;">
+        Our love is and always be infinite. ♾️💖
+      </div>
+    </div>
+
+  </div>
+
+  <div id="game1Score" style="margin-top:15px; font-weight:bold; color:#b0003a;">Love: 0% / 100%</div>
+
+  <div id="game1Win" style="display:none; margin-top:15px;">
+    <p>You filled the love meter! 🥰<br>+1 Key Earned! 🔑</p>
+    <div class="btnRow"><a href="#fartJoke" class="primary" onclick="addKeys(1)">Next ➜</a></div>
+  </div>
+
+  <button class="primary" id="startGame1Btn" style="margin-top:15px;" onclick="startGame1()">Start Love Meter</button>
+</div>
+
+<div class="card" id="quiz">
+  <h1>Little Love Quiz 💕</h1>
+  <p id="questionText"></p><div id="options"></div>
+  <div id="quizEnd" style="display:none;"><p>You did amazing 😌💖<br>I’d still choose you every single time.</p><p style="color:#ff2e6e;">+1 Key Earned! 🔑</p></div>
+  <div class="btnRow"><a href="#game1" class="primary" id="quizNext" style="display:none;" onclick="addKeys(1)">Next ➜</a></div>
+</div>
+
+<div class="card" id="love">
+  <h1>How Much I Love You ❤️</h1>
+ <p class="message">Kanchu,
+
+I don’t even know how to explain it properly, but loving you feels like the most natural thing in my life. You mean so much to me and more than I can ever put into words. Every time I talk to you, my day becomes lighter. Your voice calms me down, your smile makes everything feel okay and even when life is stressful, thinking about you makes me feel stronger.
+
+You have this beautiful way of bringing warmth into my life. You make me feel understood, supported and loved in a way I never knew I needed. You inspire me to be better, not by forcing anything just by being you. I love your kindness, your heart, your cute little habits, your moods, your laughter and even the moments when you act stubborn 😌. I love all of it because it’s you.
+
+No matter how far we are, you are always with me. In my thoughts, in my prayers, in the small moments of my day when I suddenly miss you. You are not just a part of my life, you are my life. You are my peace, my comfort, my happiness and my home that I long to come back soon.
+
+I love you so much, Kanchu always more. Always.</p>
+
+  <div class="btnRow"><a href="#quiz" class="primary">Next ➜</a></div>
+</div>
+
+<div class="card" id="message">
+  <h1>How Much You Mean To Me 💗</h1>
+  <<p class="message">Kanchu,
+
+Every single day, I realize more and more how lucky I am to have you. You mean so much to me and more than I can ever explain properly. When you’re happy, my heart feels happy. When you’re tired or stressed, all I want is to be the reason you feel safe and calm again.
+
+You make my life feel brighter just by being in it. Even on my worst days, one message from you can change everything. You’re not just someone I love, you’re my comfort, my peace, my favorite person and the one I want to share every little and big moments with.
+
+With you, I feel understood. I feel supported. I feel like I can be fully myself. 
+
+I’m so proud of you, I’m grateful for you and I’m always here for you.</p>
+
+  <div class="btnRow"><a href="#love" class="primary">Next ➜</a></div>
+</div>
+
+<div class="card" id="intro">
+  <h1>Hy Kanchu 💖</h1>
+  <p>Here is something special for you just for you this Valentine 😌</p>
+  <div class="btnRow"><a href="#message" class="primary">Continue ➜</a></div>
+</div>
+
+<script>
+let totalKeys = 0;
+let proposeDone = false;
+let boxesOpened = new Set();
+let basketX = 0;
+
+function addKeys(n) { totalKeys += n; document.getElementById("keyCount").innerText = totalKeys; }
+
+function finalKeyCongrats() {
+  addKeys(1);
+  alert("🎉 CONGRATULATIONS KANCHU! 🎉\n\nYou've collected all keys! Your special treasures are now waiting for you in the Treasury. ❤️");
+  window.location.hash = "final";
+}
+
+function spawnEmojis(emoji) {
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const e = document.createElement('div');
+      e.className = 'falling-emoji'; e.innerText = emoji;
+      e.style.left = Math.random() * 100 + "vw";
+      e.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 5000);
+    }, i * 100);
+  }
+}
+
+function unlock(boxNum) {
+  if (totalKeys >= boxNum) {
+    document.getElementById("overlay" + boxNum).style.display = "block";
+    document.getElementById("icon" + boxNum).innerText = "🎊";
+    boxesOpened.add(boxNum);
+    if(boxesOpened.size === 8) { document.getElementById("secretGiftTrigger").style.display = "block"; }
+    if(boxNum === 1) spawnEmojis('🌹');
+    if(boxNum === 3) spawnEmojis('🍫');
+    if(boxNum === 4) spawnEmojis('🧸');
+  } else { alert("Unlock more keys first! You have " + totalKeys + " keys. 🗝️"); }
+}
+
+function proposeAccepted() {
+  if(!proposeDone) { proposeDone = true; document.getElementById("proposeMsg").style.display = "block"; spawnEmojis('💖'); }
+}
+
+function openSecretGift() {
+    document.getElementById("overlaySecret").style.display = "block";
+    ['🎉', '💖', '✨', '🎊'].forEach(icon => spawnEmojis(icon));
+}
+
+function closeOverlay(n) { document.getElementById("overlay" + n).style.display = "none"; }
+
+// ✅ REPLACED: --- GAME 1 (LOVE METER) LOGIC ---
+let meter = 0;
+let holding = false;
+let meterActive = false;
+let meterRAF = null;
+let meterHintRAF = null;
+
+function startGame1() {
+  document.getElementById('startGame1Btn').style.display = 'none';
+
+  // Reset
+  meter = 0;
+  holding = false;
+  meterActive = false;
+
+  document.getElementById('game1Win').style.display = 'none';
+  document.getElementById('game1Score').innerText = `Love: 0% / 100%`;
+  document.getElementById('loveMeterFill').style.width = '0%';
+  document.getElementById('loveMeterPercent').innerText = '0%';
+  document.getElementById('loveMeterHint').innerText = 'Tip: Hold to fill, release to relax 😌';
+  document.getElementById('loveInfinityPop').style.display = 'none';
+
+  const loadingBox = document.getElementById('loveMeterLoading');
+  const loadingText = document.getElementById('loveMeterLoadingText');
+  const meterUI = document.getElementById('loveMeterUI');
+
+  loadingBox.style.display = 'block';
+  meterUI.style.display = 'none';
+
+  const messages = [
+    "Asking the Love God for approval… 🙏💖",
+    "Analyzing Peshal & Kanchu heart compatibility… 🧠❤️",
+    "Calibrating cuddles per second… 🤗📈",
+    "Charging infinite love battery… 🔋💞"
+  ];
+
+  let i = 0;
+  loadingText.innerText = messages[i];
+
+  const interval = setInterval(() => {
+    i = (i + 1) % messages.length;
+    loadingText.innerText = messages[i];
+  }, 1400);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    loadingBox.style.display = 'none';
+    meterUI.style.display = 'block';
+    meterActive = true;
+
+    attachLoveMeterControls();
+    runLoveMeterLoop();
+    runLoveMeterHints();
+  }, 5200);
+}
+
+function attachLoveMeterControls() {
+  const btn = document.getElementById('loveHoldBtn');
+
+  btn.onpointerdown = () => { holding = true; };
+  btn.onpointerup = () => { holding = false; };
+  btn.onpointerleave = () => { holding = false; };
+  btn.onpointercancel = () => { holding = false; };
+
+  btn.ontouchstart = (e) => { e.preventDefault(); holding = true; };
+  btn.ontouchend = () => { holding = false; };
+}
+
+function runLoveMeterLoop() {
+  if (meterRAF) cancelAnimationFrame(meterRAF);
+
+  const fill = document.getElementById('loveMeterFill');
+  const pct = document.getElementById('loveMeterPercent');
+  const score = document.getElementById('game1Score');
+
+  function step() {
+    if (!meterActive) return;
+
+    if (holding) meter += 0.9;
+    else meter -= 0.35;
+
+    if (meter < 0) meter = 0;
+    if (meter > 100) meter = 100;
+
+    const m = Math.round(meter);
+    fill.style.width = m + "%";
+    pct.innerText = m + "%";
+    score.innerText = `Love: ${m}% / 100%`;
+
+    if (meter >= 100) {
+      meterActive = false;
+      holding = false;
+
+      // Infinity moment
+      pct.innerText = "∞";
+      score.innerText = "Love: ∞ / ∞";
+      document.getElementById('loveInfinityPop').style.display = 'block';
+
+      document.getElementById('game1Win').style.display = 'block';
+      spawnEmojis('♾️');
+      spawnEmojis('💖');
+      spawnEmojis('✨');
+      return;
+    }
+
+    meterRAF = requestAnimationFrame(step);
+  }
+
+  meterRAF = requestAnimationFrame(step);
+}
+
+function runLoveMeterHints() {
+  if (meterHintRAF) clearTimeout(meterHintRAF);
+
+  const hint = document.getElementById('loveMeterHint');
+  const hints = [
+    "Hold it like you’re holding Kanchu’s hand 😌🤝",
+    "Don’t let the love drop… keep holding 💖",
+    "More pressure = more love 😭💞",
+    "Okay okay, that’s some serious love 😍",
+    "Almost there… Peshal is sprinting toward Kanchu 🏃‍♂️💨"
+  ];
+
+  let idx = 0;
+
+  function hintStep() {
+    if (!meterActive) return;
+    hint.innerText = hints[idx % hints.length];
+    idx++;
+    meterHintRAF = setTimeout(hintStep, 1600);
+  }
+
+  meterHintRAF = setTimeout(hintStep, 1600);
+}
+
+// --- MAZE GAME LOGIC ---
+const mazeLayout = [
+  [0,1,0,0,0,0,1,0,0,0],
+  [0,1,0,1,1,0,1,0,1,0],
+  [0,0,0,0,1,0,0,0,1,0],
+  [1,1,1,0,1,1,1,1,1,0],
+  [0,0,0,0,0,0,0,0,0,0],
+  [0,1,1,1,1,1,1,1,1,0],
+  [0,1,0,0,0,0,0,0,0,0],
+  [0,1,0,1,1,1,1,1,1,1],
+  [0,0,0,0,0,0,0,0,0,0],
+  [1,1,1,1,1,1,1,1,1,2]
+];
+let peshalPos = { x: 0, y: 0 };
+function initMaze() {
+  const board = document.getElementById('mazeBoard');
+  board.innerHTML = '';
+  for(let y=0; y<10; y++) {
+    for(let x=0; x<10; x++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell' + (mazeLayout[y][x] === 1 ? ' wall' : '');
+      cell.id = `maze-${x}-${y}`;
+      if(x===0 && y===0) cell.innerText = '🙋‍♂️';
+      if(mazeLayout[y][x] === 2) cell.innerText = '👸';
+      board.appendChild(cell);
+    }
+  }
+}
+function movePeshal(dx, dy) {
+  let newX = peshalPos.x + dx;
+  let newY = peshalPos.y + dy;
+  if(newX >= 0 && newX < 10 && newY >= 0 && newY < 10 && mazeLayout[newY][newX] !== 1) {
+    document.getElementById(`maze-${peshalPos.x}-${peshalPos.y}`).innerText = '';
+    peshalPos.x = newX; peshalPos.y = newY;
+    document.getElementById(`maze-${peshalPos.x}-${peshalPos.y}`).innerText = '🙋‍♂️';
+    if(mazeLayout[newY][newX] === 2) {
+      document.getElementById('mazeWin').style.display = 'block';
+      spawnEmojis('💖');
+    }
+  }
+}
+
+// --- LOVE RECIPE LOGIC ---
+let recipeIngredients = 0;
+function addRecipeItem(name, icon) {
+    const status = document.getElementById('recipeStatus');
+    const cauldron = document.getElementById('cauldron');
+    recipeIngredients++;
+    
+    cauldron.style.transform = "scale(1.2)";
+    setTimeout(() => cauldron.style.transform = "scale(1)", 200);
+
+    if(name === "Peshal's Farts") {
+        status.innerText = "💨 *Pfft* Pot is turning green! 😂";
+        cauldron.innerText = "🤢";
+        setTimeout(() => cauldron.innerText = "🏺", 1500);
+    } else if(name === "My Heart") {
+        status.innerText = "Perfect! The potion is ready! ✨";
+        document.getElementById('ingredientShelf').style.display = "none";
+        document.getElementById('recipeWin').style.display = "block";
+        spawnEmojis('💖');
+        addKeys(1); // ✅ +1 key when recipe completes
+    } else {
+        status.innerText = `Added ${icon} ${name}!`;
+    }
+
+    if(recipeIngredients === 4) {
+        document.getElementById('secretHeart').style.display = "inline-block";
+        status.innerText = "Something is missing... ❤️";
+    }
+}
+
+// --- LOVE MAP LOGIC (NEW) ---
+let mapConnection = 0;
+function sendLove() {
+    if(mapConnection < 100) {
+        mapConnection += 10;
+        document.getElementById('mapProgress').style.width = mapConnection + "%";
+        document.getElementById('mapStatus').innerText = (100 - mapConnection) + " miles left to cover... ❤️";
+        spawnEmojis('💖');
+        
+        if(mapConnection >= 100) {
+            document.getElementById('mapStatus').innerText = "Connected! Distance is just a number. 🥰";
+            document.getElementById('sendLoveBtn').style.display = 'none';
+            document.getElementById('mapWin').style.display = 'block';
+        }
+    }
+}
+
+// --- PROPOSAL GAME LOGIC ---
+let score2 = 0;
+let game2Active = false;
+let speed = 4;
+function startProposalGame() {
+  document.getElementById('startProposalGameBtn').style.display = 'none';
+  score2 = 0; game2Active = true; speed = 4;
+  spawnHeart2();
+}
+function spawnHeart2() {
+  if (!game2Active) return;
+  const isRing = (score2 >= 15);
+  const h = document.createElement('div'); h.className = 'falling-obj';
+  h.innerText = isRing ? '💍' : '❤️';
+  h.style.left = Math.random() * (document.getElementById('game2Container').offsetWidth - 30) + 'px';
+  h.style.top = '-30px'; document.getElementById('game2Container').appendChild(h);
+  
+  let pos = -30;
+  const fall = setInterval(() => {
+    if(!game2Active) { h.remove(); clearInterval(fall); return; }
+    pos += speed + (score2 * 0.2);
+    if(isRing) {
+      let hX = parseFloat(h.style.left);
+      let targetX = basketX;
+      if (hX < targetX) h.style.left = (hX + 2) + 'px';
+      if (hX > targetX) h.style.left = (hX - 2) + 'px';
+    }
+    h.style.top = pos + 'px';
+    const bRect = document.getElementById('basket2').getBoundingClientRect();
+    const hRect = h.getBoundingClientRect();
+    if(hRect.bottom >= bRect.top && hRect.left < bRect.right && hRect.right > bRect.left) {
+      if(isRing) {
+        game2Active = false; h.remove(); clearInterval(fall);
+        document.getElementById('proposalResult').style.display = 'block';
+        spawnEmojis('💍'); spawnEmojis('💖');
+      } else {
+        score2++; document.getElementById('game2Score').innerText = `Love Caught: ${score2}`;
+        h.remove(); clearInterval(fall); setTimeout(spawnHeart2, 400);
+      }
+    } else if (pos > 350) {
+      h.remove(); clearInterval(fall); 
+      if(!isRing) setTimeout(spawnHeart2, 400); 
+      else spawnHeart2(); 
+    }
+  }, 20);
+}
+
+const moveHandler = (e) => {
+  let x = (e.type === 'touchmove') ? e.touches[0].clientX : e.clientX;
+  const containers = [document.getElementById('game1Container'), document.getElementById('game2Container')];
+  const baskets = [document.getElementById('basket1'), document.getElementById('basket2')];
+  containers.forEach((cont, i) => {
+    let rect = cont.getBoundingClientRect();
+    let relX = x - rect.left;
+    if (relX > 45 && relX < cont.offsetWidth - 45) {
+      if(baskets[i]) baskets[i].style.left = relX + 'px';
+      if(i === 1) basketX = relX;
+    }
+  });
+};
+window.addEventListener('mousemove', moveHandler);
+window.addEventListener('touchmove', moveHandler);
+
+// --- QUIZ DATA ---
+const quiz = [
+  { q: "When did we first start talking?", a: ["March 19, 2024", "Feb 14, 2024", "April 1, 2024"], c: 0, right: "Correct 🥰 March 19, 2024… our love story officially started 😌💗", wrong: "WRONG 😬 How dare you forget our origin story 😭" },
+  { q: "Our first meeting date?", a: ["Jan 1, 2025", "Dec 25, 2024", "Feb 14, 2025"], c: 0, right: "YES 💖 January 1, 2025… best day, best you, best us 😭", wrong: "NOOO 😵‍💫 That day is literally tattooed in my heart 😤" },
+  { q: "Who loves more?", a: ["Mr. Himanchal (Obviously 😌)", "Both equally", "Me"], c: 0, right: "Correct 😌 Finally, you accepted the truth 🫡💖", wrong: "Excuse me?? 😤 The audacity 😌" },
+  { q: "Who gets annoyed first?", a: ["You 😜", "Me 😅", "Both"], c: 1, right: "Correct 😅I still love you more and more and more 😂💖", wrong: "WRONG 😬 You sure baby? 😭" },
+  { q: "Who is cuter?", a: ["Me 💖", "You My Dear Boyfriend", "Both Equally"], c: 0, right: "Correct 😍 That’s my cute girl 💖 (don’t deny it 😌)", wrong: "STOP LYING 😵‍💫 We both know the answer 😌" },
+  { q: "Who misses more?", a: ["You", "Me 😔", "Both"], c: 0, right: "Correct 🥺 I am always thinking about you my love… and I hope we will be togerther soon 💖", wrong: "OUCH 😭 My heart just cracked a little 💔" },
+  { q: "Best place together?", a: ["Anywhere with you", "Home", "Traveling"], c: 0, right: "Correct 😌 Anywhere with you feels like home 💗", wrong: "Wrong 😬 The place doesn’t matter… YOU do 😌" },
+  { q: "What makes me happiest?", a: ["Your smile", "Food", "Sleep"], c: 0, right: "Correct 🥰 Your smile is literally my favorite thing in the world 💖", wrong: "FOOD?? 😭 I’m hurt but I’ll forgive you 😌" },
+  { q: "Our love is…", a: ["Temporary", "Forever 💍", "Confusing"], c: 1, right: "Correct 💍 Forever. No negotiations. No refunds. Only us 😌💖", wrong: "Whaaaaaaaaaaaaaaaaattttttt?? 😳 I’m calling a meeting 😤" },
+  { q: "Will you always be mine?", a: ["Yes 💖", "Obviously yes", "Forever yes"], c: 2, right: "Correct 😭💖 Forever yes. That’s all I needed to hear 😌. I LOVE YOU FOREVER", wrong: "There is NO wrong answer here 😤 but try the most romantic one 😌" }
+];
+
+let index = 0;
+function showQuestion() {
+  const qText = document.getElementById("questionText"); const options = document.getElementById("options");
+  const endText = document.getElementById("quizEnd"); const nextBtn = document.getElementById("quizNext");
+  if (index >= quiz.length) { qText.style.display = "none"; options.innerHTML = ""; endText.style.display = "block"; nextBtn.style.display = "inline-block"; return; }
+  qText.innerText = quiz[index].q; options.innerHTML = "";
+  quiz[index].a.forEach((opt, i) => { const d = document.createElement("div"); d.className = "option"; d.innerText = opt; d.onclick = () => handleAnswer(i); options.appendChild(d); });
+}
+
+function handleAnswer(choice) {
+  const item = quiz[index]; const options = document.getElementById("options"); options.innerHTML = "";
+  if (choice === item.c) {
+    options.innerHTML = `<div style="font-size:70px;">🥰</div><p>${item.right}</p><button class="primary" onclick="index++;showQuestion()">Next question ➜</button>`;
+  } else {
+    options.innerHTML = `<div style="font-size:70px;">😬</div><p>${item.wrong}</p><button class="secondary" onclick="showQuestion()">Try again</button>`;
+  }
+}
+
+function startFartGame(){
+  document.getElementById("fartStartBtn").style.display = "none";
+  const loading = document.getElementById("loading"); const loadingText = document.getElementById("loadingText");
+  const messages = ["Calculating… very scientific 💨🤓", "Connecting to quantum love computer 💖💻", "Asking the real witness… God 🙏😌", "Final confirmation from the universe 🌌✨"];
+  let i = 0; loading.style.display = "block";
+  const interval = setInterval(() => { i++; if (i < messages.length) loadingText.innerText = messages[i]; }, 1600);
+  setTimeout(() => {
+    clearInterval(interval); loading.style.display = "none"; document.getElementById("result").style.display = "block";
+    document.getElementById("kanchu").classList.add("highlight"); document.getElementById("fartNext").style.display = "flex";
+  }, 9000); 
+}
+
+/* =========================
+   JIGSAW LOGIC (MERGED)
+   ========================= */
+const fullMessage = ["In", "a", "world", "full", "of", "temporary", "things,", "you", "are", "my", "forever", "home."];
+let currentWordIndex = 0;
+let assembledText = [];
+
+function initJigsaw() {
+    const board = document.getElementById('jigsawBoard');
+    const display = document.getElementById('displayArea');
+    const win = document.getElementById('jigsawWin');
+    board.innerHTML = '';
+    display.innerText = "Click the words in order...";
+    assembledText = [];
+    currentWordIndex = 0;
+    win.style.display = "none";
+
+    const fragments = [...fullMessage].sort(() => Math.random() - 0.5);
+
+    fragments.forEach(word => {
+        const span = document.createElement('div');
+        span.className = 'word-fragment';
+        span.innerText = word;
+        span.onclick = () => checkWord(word, span);
+        board.appendChild(span);
+    });
+}
+
+function checkWord(word, element) {
+    const display = document.getElementById('displayArea');
+    
+    if (word === fullMessage[currentWordIndex]) {
+        assembledText.push(word);
+        element.classList.add('correct');
+        display.innerText = assembledText.join(" ");
+        currentWordIndex++;
+
+        if (currentWordIndex === fullMessage.length) {
+            document.getElementById('jigsawWin').style.display = 'block';
+            spawnEmojis('✍️');
+            spawnEmojis('💖');
+        }
+    } else {
+        display.classList.add('shake');
+        setTimeout(() => display.classList.remove('shake'), 400);
+    }
+}
+
+/* =========================
+   IMMERSIVE BACKGROUND HEARTS
+   ========================= */
+(function startBackgroundHearts(){
+  const layer = document.getElementById("bgHearts");
+  if(!layer) return;
+
+  const emojis = ["💖","✨","💗","💕","💘"];
+  const maxOnScreen = 26;
+
+  function makeHeart(){
+    if(layer.childElementCount > maxOnScreen) return;
+
+    const h = document.createElement("div");
+    h.className = "bg-heart";
+    h.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+    const size = 14 + Math.random()*18;
+    const left = Math.random()*100;
+    const dur  = 8 + Math.random()*10;
+
+    h.style.left = left + "vw";
+    h.style.fontSize = size + "px";
+    h.style.animationDuration = dur + "s";
+    h.style.opacity = (0.10 + Math.random()*0.22).toFixed(2);
+
+    layer.appendChild(h);
+
+    setTimeout(()=> h.remove(), (dur*1000) + 500);
+  }
+
+  setInterval(makeHeart, 350);
+  for(let i=0;i<10;i++) setTimeout(makeHeart, i*120);
+})();
+
+showQuestion();
+
+/* =========================
+   INTRO OVERLAY JS (NO MUSIC)
+   ========================= */
+function startValentineUniverse(){
+  const overlay = document.getElementById("valentineIntroOverlay");
+  overlay.style.transition = "opacity 450ms ease";
+  overlay.style.opacity = "0";
+  setTimeout(() => {
+    overlay.style.display = "none";
+    window.location.hash = "intro"; // goes to your existing intro card
+  }, 470);
+}
+
+function endValentineUniverse(){
+  // Try to close the tab (works if opened by a link / some browsers)
+  window.close();
+
+  // Fallback: if browser blocks closing, just hide overlay and go to top
+  const overlay = document.getElementById("valentineIntroOverlay");
+  overlay.style.display = "none";
+  window.location.hash = "top";
+}
+
+/* =========================
+   GRAND FINALE EFFECTS
+   ========================= */
+
+function launchConfetti() {
+  const colors = ["#ff2e6e", "#ff9a9e", "#fad0c4", "#ffffff", "#b0003a"];
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (3 + Math.random() * 3) + "s";
+    c.style.opacity = Math.random();
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+
+function launchFireworks() {
+  const icons = ["🎆","✨","💖","🎇","🎊"];
+  for (let i = 0; i < 25; i++) {
+    setTimeout(() => {
+      const f = document.createElement("div");
+      f.className = "firework";
+      f.innerText = icons[Math.floor(Math.random()*icons.length)];
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.top = Math.random() * 70 + "vh";
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 1000);
+    }, i * 120);
+  }
+}
+
+/* Extend your existing openSecretGift without editing it */
+const originalOpenSecretGift = openSecretGift;
+openSecretGift = function() {
+  originalOpenSecretGift();
+  launchFireworks();
+  launchConfetti();
+};
+
+/* Video reveal */
+function playSurpriseVideo() {
+  document.getElementById("surpriseVideoContainer").style.display = "block";
+  launchFireworks();
+  launchConfetti();
+}
+</script>
+</body>
+</html>
